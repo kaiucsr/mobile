@@ -3,34 +3,21 @@ import { Image, Pressable, ScrollView, StyleSheet, Text, View } from "react-nati
 import Screen from "../components/Screen";
 import { colors, fonts } from "../constants/theme";
 
-/**
- * TELA 1: SACOLA E CHECKOUT
- * Esta tela representa a sacola de compras de uma pizzaria.
- * Organizada em cards didáticos com informações de produto, bebidas, endereço,
- * formas de pagamento, cupom de desconto e resumo de valores.
- */
 export default function SacolaScreen() {
-  // Estado simples para controlar a quantidade de pizzas (didático)
   const [quantidade, setQuantidade] = useState(1);
-
-  // Estado simples para selecionar a forma de pagamento ativa
   const [pagamentoSelecionado, setPagamentoSelecionado] = useState("pix");
 
-  // Preço unitário da pizza e taxas fixas
   const precoUnitario = 44.9;
   const taxaEntrega = 5.0;
   const desconto = 5.0;
 
-  // Cálculos automáticos do subtotal e total conforme a quantidade
   const subtotal = quantidade * precoUnitario;
   const total = subtotal + taxaEntrega - desconto;
 
-  // Função didática para formatar números no padrão brasileiro de moeda (R$ 0,00)
   function formatarPreco(valor) {
     return `R$ ${valor.toFixed(2).replace(".", ",")}`;
   }
 
-  // Funções simples para aumentar e diminuir a quantidade
   function diminuirQuantidade() {
     if (quantidade > 1) {
       setQuantidade(quantidade - 1);
@@ -43,17 +30,13 @@ export default function SacolaScreen() {
 
   return (
     <Screen>
-      {/* 1. CABEÇALHO DA TELA */}
       <View style={styles.header}>
-        {/* Botão de voltar (apenas visual, sem navegação) */}
         <Pressable style={styles.backButton} accessibilityLabel="Voltar">
           <Text style={styles.backArrow}>←</Text>
         </Pressable>
 
-        {/* Título da tela */}
         <Text style={styles.headerTitle}>Sacola E Checkout</Text>
 
-        {/* Logo / Ícone da marca ComeAí no canto direito */}
         <Image
           source={require("../assets/comeai-logo.png")}
           style={styles.brandIcon}
@@ -63,10 +46,8 @@ export default function SacolaScreen() {
       </View>
 
       <View style={styles.container}>
-        {/* 2. CARD DO PRODUTO PRINCIPAL ADICIONADO À SACOLA */}
         <View style={styles.card}>
           <View style={styles.productRow}>
-            {/* Foto da pizza */}
             <Image
               source={require("../assets/pizzaria/calabresa.png")}
               style={styles.productImage}
@@ -74,11 +55,9 @@ export default function SacolaScreen() {
               accessibilityLabel="Pizza de Calabresa"
             />
 
-            {/* Informações da pizza */}
             <View style={styles.productInfo}>
               <View style={styles.productTitleRow}>
                 <Text style={styles.productName}>Pizza de Calabresa</Text>
-                {/* Ícone de lixeira (apenas visual) */}
                 <Text style={styles.trashIcon} accessibilityLabel="Remover item">🗑</Text>
               </View>
 
@@ -86,16 +65,13 @@ export default function SacolaScreen() {
                 Tamanho Grande (8 fatias) • Borda...
               </Text>
 
-              {/* Tag de observação do pedido */}
               <View style={styles.tagObs}>
                 <Text style={styles.tagObsText}>* &quot;Sem cebola&quot;</Text>
               </View>
 
-              {/* Linha com preço e controle de quantidade */}
               <View style={styles.priceRow}>
                 <Text style={styles.productPrice}>{formatarPreco(subtotal)}</Text>
 
-                {/* Controles visuais para diminuir e aumentar quantidade */}
                 <View style={styles.stepper}>
                   <Pressable
                     style={styles.stepperButton}
@@ -120,19 +96,16 @@ export default function SacolaScreen() {
           </View>
         </View>
 
-        {/* 3. SEÇÃO DE SUGESTÕES DE BEBIDAS */}
         <View style={styles.sectionHeader}>
           <Text style={styles.sectionTitle}>🍹 Que tal uma bebida gelada?</Text>
           <Text style={styles.sectionSubtitle}>Ofertas</Text>
         </View>
 
-        {/* Lista horizontal de bebidas */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={styles.drinksContainer}
         >
-          {/* Sugestão 1: Coca-Cola */}
           <View style={styles.drinkCard}>
             <View style={[styles.drinkCan, styles.cocaCan]}>
               <Text style={styles.canText}>Coke</Text>
@@ -149,7 +122,6 @@ export default function SacolaScreen() {
             </View>
           </View>
 
-          {/* Sugestão 2: Guaraná Antarctica */}
           <View style={styles.drinkCard}>
             <View style={[styles.drinkCan, styles.guaranaCan]}>
               <Text style={styles.canText}>Guar</Text>
@@ -167,7 +139,6 @@ export default function SacolaScreen() {
           </View>
         </ScrollView>
 
-        {/* 4. CARD DE ENDEREÇO DE ENTREGA */}
         <View style={styles.card}>
           <View style={styles.cardHeaderRow}>
             <View style={styles.titleWithIcon}>
@@ -180,12 +151,10 @@ export default function SacolaScreen() {
           </View>
 
           <View style={styles.addressBody}>
-            {/* Ícone de casa */}
             <View style={styles.homeIconContainer}>
               <Text style={styles.homeEmoji}>🏠</Text>
             </View>
 
-            {/* Dados do endereço */}
             <View style={styles.addressInfo}>
               <View style={styles.addressBadgeRow}>
                 <Text style={styles.addressName}>Casa</Text>
@@ -200,14 +169,12 @@ export default function SacolaScreen() {
           </View>
         </View>
 
-        {/* 5. SEÇÃO DE FORMAS DE PAGAMENTO */}
         <View style={styles.card}>
           <View style={styles.titleWithIcon}>
             <Text style={styles.titleIcon}>💳</Text>
             <Text style={styles.cardTitle}>Forma de Pagamento</Text>
           </View>
 
-          {/* Opção 1: Pix (selecionada) */}
           <Pressable
             style={[
               styles.paymentOption,
@@ -229,13 +196,11 @@ export default function SacolaScreen() {
                 Aprovação imediata via QR Code ou Copia e Cola
               </Text>
             </View>
-            {/* Seletor visual (Radio button) */}
             <View style={styles.radioOuter}>
               {pagamentoSelecionado === "pix" && <View style={styles.radioInner} />}
             </View>
           </Pressable>
 
-          {/* Opção 2: Cartão no Aplicativo */}
           <Pressable
             style={[
               styles.paymentOption,
@@ -257,7 +222,6 @@ export default function SacolaScreen() {
             </View>
           </Pressable>
 
-          {/* Opção 3: Pagamento na Entrega */}
           <Pressable
             style={[
               styles.paymentOption,
@@ -278,7 +242,6 @@ export default function SacolaScreen() {
           </Pressable>
         </View>
 
-        {/* 6. CAMPO DE CUPOM DE DESCONTO */}
         <View style={styles.couponCard}>
           <Text style={styles.couponIcon}>🎟️</Text>
           <View style={styles.couponInfo}>
@@ -297,7 +260,6 @@ export default function SacolaScreen() {
           </Pressable>
         </View>
 
-        {/* 7. RESUMO DOS VALORES */}
         <View style={styles.card}>
           <Text style={styles.cardTitle}>Resumo dos Valores</Text>
 
@@ -318,10 +280,8 @@ export default function SacolaScreen() {
             <Text style={[styles.summaryValue, styles.greenText]}>- R$ 5,00</Text>
           </View>
 
-          {/* Linha divisória */}
           <View style={styles.divider} />
 
-          {/* Linha do total final */}
           <View style={styles.totalRow}>
             <View>
               <Text style={styles.totalLabel}>Total</Text>
@@ -331,7 +291,6 @@ export default function SacolaScreen() {
           </View>
         </View>
 
-        {/* 8. BOTÃO CONFIRMAR E FAZER PEDIDO (Apenas visual, sem navegação) */}
         <Pressable style={styles.confirmButton}>
           <View style={styles.confirmButtonLeft}>
             <Text style={styles.confirmButtonBag}>🛍</Text>
@@ -344,12 +303,7 @@ export default function SacolaScreen() {
   );
 }
 
-/**
- * ESTILIZAÇÃO DA TELA
- * Utiliza StyleSheet.create() com flexbox e a paleta oficial em theme.js
- */
 const styles = StyleSheet.create({
-  // Cabeçalho superior
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -382,22 +336,16 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
   },
-
-  // Espaçamento geral do corpo
   container: {
     padding: 14,
     gap: 12,
   },
-
-  // Estilo padrão dos cartões brancos
   card: {
     backgroundColor: colors.surface,
     borderRadius: 18,
     padding: 14,
     gap: 12,
   },
-
-  // Produto na sacola
   productRow: {
     flexDirection: "row",
     gap: 12,
@@ -454,8 +402,6 @@ const styles = StyleSheet.create({
     fontSize: 16,
     color: colors.text,
   },
-
-  // Stepper (- 1 +)
   stepper: {
     flexDirection: "row",
     alignItems: "center",
@@ -490,8 +436,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: "#FFFFFF",
   },
-
-  // Seção de bebidas
   sectionHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -578,8 +522,6 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     color: colors.primary,
   },
-
-  // Endereço de entrega
   cardHeaderRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -651,8 +593,6 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     color: colors.muted,
   },
-
-  // Opções de Pagamento
   paymentOption: {
     flexDirection: "row",
     alignItems: "center",
@@ -741,8 +681,6 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: colors.primary,
   },
-
-  // Cupom de Desconto
   couponCard: {
     flexDirection: "row",
     alignItems: "center",
@@ -791,8 +729,6 @@ const styles = StyleSheet.create({
     fontSize: 11,
     color: colors.muted,
   },
-
-  // Resumo de valores
   summaryRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -837,8 +773,6 @@ const styles = StyleSheet.create({
     fontSize: 20,
     color: colors.primary,
   },
-
-  // Botão inferior de confirmação
   confirmButton: {
     flexDirection: "row",
     justifyContent: "space-between",

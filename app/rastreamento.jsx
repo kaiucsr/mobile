@@ -2,26 +2,16 @@ import { Image, Pressable, StyleSheet, Text, View } from "react-native";
 import Screen from "../components/Screen";
 import { colors, fonts } from "../constants/theme";
 
-/**
- * TELA 2: ACOMPANHAR PEDIDO (RASTREAMENTO)
- * Esta tela representa o rastreamento em tempo real de um pedido em andamento.
- * Contém o código de entrega, tempo estimado, linha do tempo dos status,
- * mapa visual estático simplificado, detalhes do restaurante e resumo do pedido.
- */
 export default function RastreamentoScreen() {
   return (
     <Screen>
-      {/* 1. CABEÇALHO */}
       <View style={styles.header}>
-        {/* Botão de retorno (apenas visual, sem navegação) */}
         <Pressable style={styles.backButton} accessibilityLabel="Voltar">
           <Text style={styles.backArrow}>←</Text>
         </Pressable>
 
-        {/* Título central */}
         <Text style={styles.headerTitle}>Rastreamento</Text>
 
-        {/* Logo / Ícone da marca ComeAí */}
         <Image
           source={require("../assets/comeai-logo.png")}
           style={styles.brandIcon}
@@ -31,28 +21,23 @@ export default function RastreamentoScreen() {
       </View>
 
       <View style={styles.container}>
-        {/* 2. CARD DE PREVISÃO DE CHEGADA E CÓDIGO DO PEDIDO */}
         <View style={styles.card}>
           <View style={styles.topStatusRow}>
-            {/* Tag de status ativo */}
             <View style={styles.statusActiveBadge}>
               <View style={styles.statusDot} />
               <Text style={styles.statusActiveText}>Saiu para Entrega</Text>
             </View>
 
-            {/* Número do pedido */}
             <Text style={styles.orderNumber}>#8492</Text>
           </View>
 
           <Text style={styles.estimatedLabel}>Chegada estimada</Text>
 
-          {/* Horário estimado em destaque */}
           <View style={styles.timeRow}>
             <Text style={styles.estimatedTime}>20:45 - 21:00</Text>
             <Text style={styles.estimatedDiff}> (~25 min)</Text>
           </View>
 
-          {/* Caixa destacada com o código de confirmação da entrega */}
           <View style={styles.deliveryCodeBox}>
             <View style={styles.deliveryCodeLeft}>
               <Text style={styles.codeIcon}>📋</Text>
@@ -62,7 +47,6 @@ export default function RastreamentoScreen() {
           </View>
         </View>
 
-        {/* 3. SEÇÃO DE STATUS DA ENTREGA (LINHA DO TEMPO) */}
         <View style={styles.card}>
           <View style={styles.timelineHeader}>
             <Text style={styles.cardTitle}>Status da Entrega</Text>
@@ -71,14 +55,11 @@ export default function RastreamentoScreen() {
             </View>
           </View>
 
-          {/* Linha horizontal conectando as etapas */}
           <View style={styles.timelineProgressTrack}>
             <View style={styles.timelineProgressFill} />
           </View>
 
-          {/* As 4 etapas visuais */}
           <View style={styles.timelineStepsRow}>
-            {/* Etapa 1: Confirmado (Concluído) */}
             <View style={styles.stepItem}>
               <View style={[styles.stepCircle, styles.stepGreen]}>
                 <Text style={styles.stepCheckIcon}>✓</Text>
@@ -86,7 +67,6 @@ export default function RastreamentoScreen() {
               <Text style={styles.stepTitle}>Confirmado</Text>
             </View>
 
-            {/* Etapa 2: Preparando (Concluído) */}
             <View style={styles.stepItem}>
               <View style={[styles.stepCircle, styles.stepGreen]}>
                 <Text style={styles.stepEmojiIcon}>🍳</Text>
@@ -94,7 +74,6 @@ export default function RastreamentoScreen() {
               <Text style={styles.stepTitle}>Preparando</Text>
             </View>
 
-            {/* Etapa 3: Em rota (Ativo no momento) */}
             <View style={styles.stepItem}>
               <View style={[styles.stepCircle, styles.stepOrange]}>
                 <Text style={styles.stepEmojiIcon}>🛵</Text>
@@ -102,7 +81,6 @@ export default function RastreamentoScreen() {
               <Text style={[styles.stepTitle, styles.stepTitleActive]}>Em rota</Text>
             </View>
 
-            {/* Etapa 4: Entregue (Pendente) */}
             <View style={styles.stepItem}>
               <View style={[styles.stepCircle, styles.stepGray]}>
                 <Text style={styles.stepEmojiMuted}>🏠</Text>
@@ -112,18 +90,14 @@ export default function RastreamentoScreen() {
           </View>
         </View>
 
-        {/* 4. ÁREA VISUAL DO MAPA (ESTÁTICO SEM BIBLIOTECAS EXTERNAS) */}
         <View style={styles.card}>
           <View style={styles.mapCanvas}>
-            {/* Ruas e quadras simuladas com Views */}
             <View style={styles.mapRoadHorizontal1} />
             <View style={styles.mapRoadHorizontal2} />
             <View style={styles.mapRoadVertical} />
 
-            {/* Linha da rota percorrida */}
             <View style={styles.mapRoutePath} />
 
-            {/* Ponto 1: Origem (Pizzaria do Zé) */}
             <View style={styles.mapPinOrigin}>
               <View style={styles.pinOriginBox}>
                 <Text style={styles.pinStoreEmoji}>🏪</Text>
@@ -134,14 +108,12 @@ export default function RastreamentoScreen() {
               </View>
             </View>
 
-            {/* Entregador em trânsito pela rota */}
             <View style={styles.mapPinRider}>
               <View style={styles.riderCircle}>
                 <Text style={styles.riderIcon}>🛵</Text>
               </View>
             </View>
 
-            {/* Ponto 2: Destino (Endereço do Usuário) */}
             <View style={styles.mapPinDest}>
               <View style={styles.pinDestBox}>
                 <Text style={styles.pinDestEmoji}>📍</Text>
@@ -153,7 +125,6 @@ export default function RastreamentoScreen() {
             </View>
           </View>
 
-          {/* Rodapé informativo abaixo do mapa */}
           <View style={styles.transitFooter}>
             <View style={styles.transitLeft}>
               <View style={styles.transitIconCircle}>
@@ -168,9 +139,7 @@ export default function RastreamentoScreen() {
           </View>
         </View>
 
-        {/* 5. CARD COM DETALHES DA PIZZARIA E PRODUTOS COMPRADOS */}
         <View style={styles.card}>
-          {/* Cabeçalho do restaurante */}
           <View style={styles.storeHeader}>
             <View style={styles.storeAvatar}>
               <Text style={styles.storeAvatarEmoji}>🍕</Text>
@@ -184,7 +153,6 @@ export default function RastreamentoScreen() {
             </View>
           </View>
 
-          {/* Item 1 do pedido */}
           <View style={styles.orderItemRow}>
             <View style={styles.itemQuantityBadge}>
               <Text style={styles.itemQuantityText}>1x</Text>
@@ -196,7 +164,6 @@ export default function RastreamentoScreen() {
             <Text style={styles.itemPrice}>R$ 44,90</Text>
           </View>
 
-          {/* Item 2 do pedido */}
           <View style={styles.orderItemRow}>
             <View style={styles.itemQuantityBadge}>
               <Text style={styles.itemQuantityText}>1x</Text>
@@ -208,10 +175,8 @@ export default function RastreamentoScreen() {
             <Text style={styles.itemPrice}>R$ 6,00</Text>
           </View>
 
-          {/* Linha divisória */}
           <View style={styles.divider} />
 
-          {/* Resumo do pagamento */}
           <View style={styles.paymentSummaryRow}>
             <Text style={styles.paymentSummaryLabel}>Subtotal</Text>
             <Text style={styles.paymentSummaryValue}>R$ 50,90</Text>
@@ -233,7 +198,6 @@ export default function RastreamentoScreen() {
           </View>
         </View>
 
-        {/* 6. BOTÃO VOLTAR PARA O INÍCIO (Apenas visual, sem navegação) */}
         <Pressable style={styles.homeButton}>
           <Text style={styles.homeButtonIcon}>🏠</Text>
           <Text style={styles.homeButtonText}>Voltar para o Início</Text>
@@ -243,12 +207,7 @@ export default function RastreamentoScreen() {
   );
 }
 
-/**
- * ESTILIZAÇÃO DA TELA DE RASTREAMENTO
- * Organizada para ter o visual limpo de cards claros e elementos arredondados
- */
 const styles = StyleSheet.create({
-  // Cabeçalho
   header: {
     flexDirection: "row",
     alignItems: "center",
@@ -281,14 +240,10 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
   },
-
-  // Conteúdo principal
   container: {
     padding: 14,
     gap: 12,
   },
-
-  // Padrão de Card
   card: {
     backgroundColor: colors.surface,
     borderRadius: 18,
@@ -300,8 +255,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.text,
   },
-
-  // Topo do status e previsão
   topStatusRow: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -352,8 +305,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.primary,
   },
-
-  // Caixa de código de entrega
   deliveryCodeBox: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -385,8 +336,6 @@ const styles = StyleSheet.create({
     color: "#BD3E05",
     letterSpacing: 2,
   },
-
-  // Linha do tempo (Status da Entrega)
   timelineHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -468,8 +417,6 @@ const styles = StyleSheet.create({
   stepTitleMuted: {
     color: colors.muted,
   },
-
-  // Mapa Visual Simulado
   mapCanvas: {
     height: 150,
     backgroundColor: "#DFECE3",
@@ -588,8 +535,6 @@ const styles = StyleSheet.create({
   riderIcon: {
     fontSize: 13,
   },
-
-  // Rodapé do deslocamento
   transitFooter: {
     flexDirection: "row",
     justifyContent: "space-between",
@@ -628,8 +573,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     color: colors.primary,
   },
-
-  // Informações da Pizzaria e Itens
   storeHeader: {
     flexDirection: "row",
     alignItems: "center",
@@ -676,8 +619,6 @@ const styles = StyleSheet.create({
     fontSize: 10,
     color: colors.muted,
   },
-
-  // Itens do pedido
   orderItemRow: {
     flexDirection: "row",
     alignItems: "center",
@@ -714,8 +655,6 @@ const styles = StyleSheet.create({
     fontSize: 12,
     color: colors.text,
   },
-
-  // Resumo de pagamento no pedido
   divider: {
     height: 1,
     backgroundColor: "#F4EDE6",
@@ -761,8 +700,6 @@ const styles = StyleSheet.create({
     fontSize: 15,
     color: colors.text,
   },
-
-  // Botão Voltar para o Início
   homeButton: {
     flexDirection: "row",
     alignItems: "center",
